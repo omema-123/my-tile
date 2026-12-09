@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kitchen wall tile</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+
+</head>
+<style>
+  :root {
+    --brand-color: #495057;
+    /* Changed to gray */
+    --text-light: #f5f5f5;
+    --hv-color: #adb5bd;
+    /* Lighter gray for hover */
+    --brand-font: "Playfair Display", serif;
+    --nav-font: "Poppins", sans-serif;
+  }
+
+  /* Navbar Styles */
+  .navbar {
+    background-color: var(--brand-color);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .navbar-brand {
+    font-family: var(--brand-font);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-light) !important;
+    letter-spacing: 1px;
+  }
+
+  .navbar-nav .nav-link {
+    font-family: var(--nav-font);
+    font-weight: 500;
+    color: var(--text-light) !important;
+    margin-right: 1rem;
+    transition: color 0.3s ease;
+  }
+
+  .navbar-nav .nav-link:hover {
+    color: var(--hv-color) !important;
+  }
+
+  .navbar-toggler {
+    border: none;
+    color: var(--text-light);
+  }
+
+  .navbar-toggler:focus {
+    box-shadow: none;
+  }
+
+  /* Search bar */
+  .search-form {
+    position: relative;
+  }
+
+  .search-input {
+    border-radius: 30px 0 0 30px;
+    transition: all 0.3s ease;
+    width: 160px;
+  }
+
+  .search-input:focus {
+    width: 220px;
+    outline: none;
+  }
+
+  .search-btn {
+    border-radius: 0 30px 30px 0;
+  }
+
+  /* Wishlist */
+  .wishlist {
+    position: relative;
+  }
+
+  .wishlist .btn {
+    border-radius: 50%;
+    padding: 6px 10px;
+    position: relative;
+  }
+
+  #wishlistCount {
+    font-size: 0.7rem;
+  }
+
+  /* Wishlist dropdown */
+  .wishlist-dropdown {
+    display: none;
+    position: absolute;
+    top: 120%;
+    right: 0;
+    width: 250px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    padding: 10px;
+  }
+
+  .wishlist-dropdown h6 {
+    font-family: var(--nav-font);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .wishlist-items {
+    max-height: 200px;
+    overflow-y: auto;
+  }
+
+  .wishlist-item {
+    font-size: 0.9rem;
+    padding: 4px 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  .wishlist-item:last-child {
+    border-bottom: none;
+  }
+
+  .tile-box {
+    height: 200px;
+  }
+
+  .tile-description {
+    background-color: #f0f0f0;
+    padding: 20px;
+    height: 100%;
+  }
+
+  .tile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (max-width: 991.98px) {
+    .custom-btn {
+      width: auto;
+      font-size: 20px;
+      align-self: center;
+      margin-top: 1rem;
+    }
+  }
+
+  .main:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .card-custom {
+    width: 25rem;
+  }
+
+  /* Product Card Buttons */
+  .product-card .wishlist-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all 0.3s ease;
+  }
+
+  .product-card .wishlist-btn:hover {
+    background-color: white;
+    transform: scale(1.1);
+  }
+
+  .product-card .wishlist-btn i {
+    font-size: 1.2rem;
+    color: #dc3545;
+  }
+
+  .product-card .wishlist-btn.active i {
+    color: #dc3545;
+  }
+
+  /* Toast Notification */
+  .toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1050;
+  }
+
+  .custom-toast {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    padding: 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    min-width: 300px;
+    animation: slideIn 0.3s ease-out;
+  }
+
+  @keyframes slideIn {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  .toast-icon {
+    margin-right: 12px;
+    font-size: 1.5rem;
+  }
+
+  .toast-message {
+    flex-grow: 1;
+  }
+
+  .toast-close {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #6c757d;
+  }
+
+  .toast-success .toast-icon {
+    color: #28a745;
+  }
+
+  .toast-danger .toast-icon {
+    color: #dc3545;
+  }
+
+  /* Footer Styles */
+  footer {
+    background-color: var(--brand-color);
+    color: var(--text-light);
+    font-family: var(--nav-font);
+    padding: 40px 0;
+    margin-top: 60px;
+  }
+
+  footer h5 {
+    font-family: var(--brand-font);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  footer a {
+    color: var(--text-light);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  footer a:hover {
+    color: #fff;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(0, 0, 0, 0.2);
+    margin-top: 20px;
+    padding-top: 10px;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+
+  /* Responsive Styles */
+  @media (max-width: 991.98px) {
+    .custom-btn {
+      width: auto;
+      font-size: 20px;
+      align-self: center;
+      margin-top: 1rem;
+    }
+  }
+</style>
+
+<body>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="./index.html">MY TILES</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list text-light fs-2"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="./index.html">Home</a></li>
+
+          <!-- Tiles Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="./" id="tilesDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              Tiles
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="tilesDropdown">
+              <!-- Simple dropdown items -->
+              <li><a class="dropdown-item" href="./index.html">Wall Tiles</a></li>
+              <li><a class="dropdown-item" href="./floor1.html">Floor Tiles</a></li>
+              <li><a class="dropdown-item" href="./special1.html">Special Tiles</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a class="nav-link" href="./e-catalog.html">E-Catalog</a></li>
+          <li class="nav-item"><a class="nav-link" href="./expert.html">Support</a></li>
+          <li class="nav-item"><a class="nav-link" href="./contact.html">Contact</a></li>
+        </ul>
+
+        <!-- Wishlist & Cart & Search -->
+        <div class="d-flex align-items-center ms-3">
+          <!-- Search -->
+          <form class="d-flex me-3 search-form">
+            <input class="form-control search-input" type="search" placeholder="Search..." aria-label="Search" />
+            <button class="btn btn-light search-btn" type="submit">
+              <i class="bi bi-search"></i>
+            </button>
+          </form>
+
+          <!-- Wishlist -->
+          <div class="wishlist position-relative me-3">
+            <button class="btn btn-light" id="wishlistBtn">
+              <i class="bi bi-heart-fill text-danger"></i>
+              <span class="badge bg-danger position-absolute top-0 start-100 translate-middle"
+                id="wishlistCount">0</span>
+            </button>
+            <!-- Wishlist Dropdown -->
+            <div class="wishlist-dropdown" id="wishlistDropdown">
+              <h6>Your Wishlist</h6>
+              <div class="wishlist-items" id="wishlistItems">
+                <p class="text-muted small">No items added yet.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cart -->
+          <div class="cart position-relative">
+            <button class="btn btn-light" id="cartBtn">
+              <i class="bi bi-cart-fill text-success"></i>
+              <span class="badge bg-success position-absolute top-0 start-100 translate-middle" id="cartCount">0</span>
+            </button>
+            <!-- Cart Dropdown -->
+            <div class="wishlist-dropdown" id="cartDropdown">
+              <h6>Your Cart</h6>
+              <div class="wishlist-items" id="cartItems">
+                <p class="text-muted small">Your cart is empty.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-3">
+    <div class="row tile-section">
+      <!-- Left: Description -->
+      <div class="col-md-6 p-0">
+        <div class="tile-description h-100 d-flex flex-column justify-content-center">
+          <h2 class=" text-center fw-bold fs-1 " style="font-family: roboto;">Wall Tiles Collection</h2>
+          <p class="text-center mt-3 fs-5 fw-medium text-muted">
+            Discover a wide range of stylish wall tiles perfect for bathrooms, kitchens, and living rooms. Modern,
+            durable, and available in many patterns.
+          </p>
+          <div class="d-flex flex-column flex-lg-row justify-content-center mt-lg-4 mx-auto gap-2">
+            <a href="wall1.html" class="btn btn-secondary btn-lg text-decoration-none" target="_blank">Wall Tiles</a>
+            <a href="./floor1.html" class="btn btn-secondary btn-lg text-decoration-none" target="_blank">Floor
+              Tiles</a>
+            <a href="special1.html" class="btn btn-secondary btn-lg text-decoration-none" target="_blank">Special
+              Tiles</a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right: Image -->
+      <div class="col-md-6 p-0 tile-image">
+        <img src="./images/wall image.avif" alt="Wall Tiles">
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex flex-column flex-lg-row flex-wrap justify-content-lg-evenly gap-2 mt-lg-5 mb-lg-5 mx-auto">
+    <a href="./wall1.html" class="btn btn-outline-secondary btn-lg text-decoration-none rounded-pill custom-btn"
+      target="_blank">Bathroom Wall Tiles</a>
+    <a href="./wall2.html" class="btn btn-outline-secondary btn-lg text-decoration-none rounded-pill custom-btn"
+      target="_blank">Kitchen Wall Tiles</a>
+    <a href="wall3.html" class="btn btn-outline-secondary btn-lg text-decoration-none rounded-pill custom-btn"
+      target="_blank">Outdoor Wall Tiles</a>
+    <a href="./wall4.html" class="btn btn-outline-secondary btn-lg text-decoration-none rounded-pill custom-btn"
+      target="_blank">Living Room</a>
+    <a href="./wall5.html" class="btn btn-outline-secondary btn-lg text-decoration-none rounded-pill custom-btn"
+      target="_blank">Bedroom</a>
+    <a href="./wall6.html" class="btn btn-outline-secondary btn-lg text-decoration-none rounded-pill custom-btn"
+      target="_blank">Commercial spaces tiles</a>
+  </div>
+
+
+
+
+
+
+
+
+
+
+  <div class="container-fluid d-flex justify-content-center flex-wrap">
+
+    <!-- product 1 -->
+    <div class="main card m-3 card-custom product-card" data-product-id="1" data-product-name="VANILLA"
+      data-product-price="9.50">
+      <button class="wishlist-btn">
+        <i class="bi bi-heart"></i>
+      </button>
+      <img src="./images/vanilla.avif" class="card-img-top" style="height: 400px;" alt=" VANILLA Tile" />
+      <div class="card-body bg-light">
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <h6 class="ms-3 mb-0">VANILLA</h6>
+          <h6 class="me-3 mb-0">5⭐(100)</h6>
+        </div>
+        <p class="card-text ms-3 mt-4">
+          Stonework Fluted Vanilla Warm White 12x24 3D Honed Marble Tile
+        </p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <h6 class="ms-3 text-muted mt-4">$9.50 sq. ft.</h6>
+          <button type="button" class="btn btn-secondary me-3 mt-4 add-to-cart-btn">
+            + ADD TO CART
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- product 2 -->
+    <div class="main card m-3 card-custom product-card" data-product-id="2" data-product-name="MONTAUK"
+      data-product-price="9.95">
+      <button class="wishlist-btn">
+        <i class="bi bi-heart"></i>
+      </button>
+      <img src="./images/montak.avif" class="card-img-top" style="height: 400px;" alt=" MONTAUK Tile" />
+      <div class="card-body bg-light">
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <h6 class="ms-3 mb-0">MONTAUK</h6>
+          <h6 class="me-3 mb-0">4⭐(100)</h6>
+        </div>
+        <p class="card-text ms-3 mt-4">
+          Montauk Gin 2x8 White Mixed Finish Honed Marble
+          Ceramic Tile
+        </p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <h6 class="ms-3 text-muted mt-4">&9.95 sq.ft</h6>
+          <button type="button" class="btn btn-secondary me-3 mt-4 add-to-cart-btn">
+            + ADD TO CART
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- product 3 -->
+    <div class="main card m-3 card-custom product-card" data-product-id="3" data-product-name="BANSU"
+      data-product-price="31.95">
+      <button class="wishlist-btn">
+        <i class="bi bi-heart"></i>
+      </button>
+      <img src="./images/bansu kitchen.avif" class="card-img-top" style="height: 400px;" alt="BANSU  Tile" />
+      <div class="card-body bg-light">
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <h6 class="ms-3 mb-0">BANSU</h6>
+          <h6 class="me-3 mb-0">5⭐(6)</h6>
+        </div>
+        <p class="card-text ms-3 mt-4">
+          Bansu Carved Cream Botticino Classico 16x16
+          Textured Honed Marble Tile
+        </p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <h6 class="ms-3 text-muted mt-4">&31.95 sq.ft</h6>
+          <button type="button" class="btn btn-secondary me-3 mt-4 add-to-cart-btn">
+            + ADD TO CART
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- product 4 -->
+    <div class="main card m-3 card-custom product-card" data-product-id="4" data-product-name="lune"
+      data-product-price="8.50">
+      <button class="wishlist-btn">
+        <i class="bi bi-heart"></i>
+      </button>
+      <img src="./images/lune kitchen.avif" class="card-img-top" style="height: 400px;" alt=" lune Tile" />
+      <div class="card-body bg-light">
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <h6 class="ms-3 mb-0">LUNE</h6>
+          <h6 class="me-3 mb-0">5⭐(6)</h6>
+        </div>
+        <p class="card-text ms-3 mt-4">
+          Lune Ribbon Beige 24x48 Matte Porcelain Carved Cream
+          Tile
+        </p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <h6 class="ms-3 text-muted mt-4">$8.50 sq. ft.</h6>
+          <button type="button" class="btn btn-secondary me-3 mt-4 add-to-cart-btn">
+            + ADD TO CART
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- product 5 -->
+    <div class="main card m-3 card-custom product-card" data-product-id="5" data-product-name="BASIC"
+      data-product-price="9.50">
+      <button class="wishlist-btn">
+        <i class="bi bi-heart"></i>
+      </button>
+      <img src="./images/basic kitchen.webp" class="card-img-top" style="height: 400px;" alt="BASIC  Tile" />
+      <div class="card-body bg-light">
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <h6 class="ms-3 mb-0">BASIC</h6>
+          <h6 class="me-3 mb-0">5⭐(6)</h6>
+        </div>
+        <p class="card-text ms-3 mt-4">
+          Basic Travertine Beige & Cream 24x48 Matte Porcelain Tile
+        </p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <h6 class="ms-3 text-muted mt-4">$9.50 sq. ft.</h6>
+          <button type="button" class="btn btn-secondary me-3 mt-4 add-to-cart-btn">
+            + ADD TO CART
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- product 6 -->
+    <div class="main card m-3 card-custom product-card" data-product-id="6" data-product-name="CAROLINA"
+      data-product-price="10.59">
+      <button class="wishlist-btn">
+        <i class="bi bi-heart"></i>
+      </button>
+      <img src="./images/CAROLINA KITCHEN.avif" class="card-img-top" style="height: 400px;" alt="CAROLINA  Tile" />
+      <div class="card-body bg-light">
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <h6 class="ms-3 mb-0">CAROLINA</h6>
+          <h6 class="me-3 mb-0">5⭐(6)</h6>
+        </div>
+        <p class="card-text ms-3 mt-4">
+          Carolina Fog Gray 2x20 Polished Ceramic Wall
+          Tile
+        </p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <h6 class="ms-3 text-muted mt-4">$10.59 sq. ft.</h6>
+          <button type="button" class="btn btn-secondary me-3 mt-4 add-to-cart-btn">
+            + ADD TO CART
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- product 7 -->
+    <div class="main card m-3 card-custom product-card" data-product-id="7" data-product-name="montauk"
+      data-product-price="8.79">
+      <button class="wishlist-btn">
+        <i class="bi bi-heart"></i>
+      </button>
+      <img src="./images/montauk 2.webp" class="card-img-top" style="height: 400px;" alt="montauk  Tile" />
+      <div class="card-body bg-light">
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <h6 class="ms-3 mb-0">MONTAUK</h6>
+          <h6 class="me-3 mb-0">5⭐(17)</h6>
+        </div>
+        <p class="card-text ms-3 mt-4">
+          Basic Travertine Beige & Cream 24x48 Matte Porcelain Tile
+        </p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <h6 class="ms-3 text-muted mt-4">$8.79 sq.ft</h6>
+          <button type="button" class="btn btn-secondary me-3 mt-4 add-to-cart-btn">
+            + ADD TO CART
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- product 8 -->
+    <div class="main card m-3 card-custom product-card" data-product-id="8" data-product-name="KENRIGDE"
+      data-product-price="9.59">
+      <button class="wishlist-btn">
+        <i class="bi bi-heart"></i>
+      </button>
+      <img src="./images/kenrigde.avif" class="card-img-top" style="height: 400px;" alt=" KENRIGDE Tile" />
+      <div class="card-body bg-light">
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <h6 class="ms-3 mb-0">KENRIGDE</h6>
+          <h6 class="me-3 mb-0">5⭐(6)</h6>
+        </div>
+        <p class="card-text ms-3 mt-4">
+          Ribbon White 24x48 Wood Look Matte Fluted
+          Porcelain Tile
+        </p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <h6 class="ms-3 text-muted mt-4">$9.59 sq. ft.</h6>
+          <button type="button" class="btn btn-secondary me-3 mt-4 add-to-cart-btn">
+            + ADD TO CART
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- product 9 -->
+    <div class="main card m-3 card-custom product-card" data-product-id="9" data-product-name="PORTMORE"
+      data-product-price="8.59">
+      <button class="wishlist-btn">
+        <i class="bi bi-heart"></i>
+      </button>
+      <img src="./images/portmore.avif" class="card-img-top" style="height: 400px;" alt="PORTMORE  Tile" />
+      <div class="card-body bg-light">
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <h6 class="ms-3 mb-0">PORTMORE</h6>
+          <h6 class="me-3 mb-0">5⭐(60)</h6>
+        </div>
+        <p class="card-text ms-3 mt-4">
+          White 4x4 Glossy Ceramic Textured Honed Marble
+          Tile
+        </p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <h6 class="ms-3 text-muted mt-4">$8.59 sq. ft.</h6>
+          <button type="button" class="btn btn-secondary me-3 mt-4 add-to-cart-btn">
+            + ADD TO CART
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- product 10 -->
+    <div class="main card m-3 card-custom product-card" data-product-id="10" data-product-name="SEAPORT"
+      data-product-price="9.49">
+      <button class="wishlist-btn">
+        <i class="bi bi-heart"></i>
+      </button>
+      <img src="./images/seaport.avif" class="card-img-top" style="height: 400px;" alt="SEAPORT  Tile" />
+      <div class="card-body bg-light">
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <h6 class="ms-3 mb-0">SEAPORT</h6>
+          <h6 class="me-3 mb-0">5⭐(10)</h6>
+        </div>
+        <p class="card-text ms-3 mt-4">
+          Topacio Light Blue 2x10 Polished Ceramic Subway
+          Tile
+        </p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <h6 class="ms-3 text-muted mt-4">$9.49 sq. ft.</h6>
+          <button type="button" class="btn btn-secondary me-3 mt-4 add-to-cart-btn">
+            + ADD TO CART
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- product 11 -->
+    <div class="main card m-3 card-custom product-card" data-product-id="11" data-product-name="meri"
+      data-product-price="15.95">
+      <button class="wishlist-btn">
+        <i class="bi bi-heart"></i>
+      </button>
+      <img src="./images/meri tile.webp" class="card-img-top" style="height: 400px;" alt="meri  Tile" />
+      <div class="card-body bg-light">
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <h6 class="ms-3 mb-0">MERI</h6>
+          <h6 class="me-3 mb-0">4⭐(10)</h6>
+        </div>
+        <p class="card-text ms-3 mt-4">
+          Sapphire Blue 5" Fish Scale Textured Glossy Ceramic Tile
+        </p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <h6 class="ms-3 text-muted mt-4">$15.95 dq.ft</h6>
+          <button type="button" class="btn btn-secondary me-3 mt-4 add-to-cart-btn">
+            + ADD TO CART
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- product 12 -->
+    <div class="main card m-3 card-custom product-card" data-product-id="12" data-product-name="BROOKLINE"
+      data-product-price="15.95">
+      <button class="wishlist-btn">
+        <i class="bi bi-heart"></i>
+      </button>
+      <img src="./images/brookline.avif" class="card-img-top" style="height: 400px;" alt="BROOKLINE  Tile" />
+      <div class="card-body bg-light">
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <h6 class="ms-3 mb-0">BROOKLINE</h6>
+          <h6 class="me-3 mb-0">5⭐(10)</h6>
+        </div>
+        <p class="card-text ms-3 mt-4">
+          Brookline Feather Cloud White 2x7 Fish Scale Glossy Ceramic Mosaic Tile
+        </p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <h6 class="ms-3 text-muted mt-4">$15.95 sq. ft.</h6>
+          <button type="button" class="btn btn-secondary me-3 mt-4 add-to-cart-btn">
+            + ADD TO CART
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+
+
+    <!-- product 13 -->
+    <div class="main card m-3 card-custom product-card" data-product-id="13" data-product-name="kanbina"
+      data-product-price="23.95">
+      <button class="wishlist-btn">
+        <i class="bi bi-heart"></i>
+      </button>
+      <img src="./images/kanbina.avif" class="card-img-top" style="height: 400px;" alt="kanbina  Tile" />
+      <div class="card-body bg-light">
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <h6 class="ms-3 mb-0">KANBINA</h6>
+          <h6 class="me-3 mb-0">5⭐(10)</h6>
+        </div>
+        <p class="card-text ms-3 mt-4">
+          Kanbina Chameleon Sage Gray 5x18 Glossy Ceramic Mosaic Tile
+        </p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <h6 class="ms-3 text-muted mt-4">$23.95 sq.ft</h6>
+          <button type="button" class="btn btn-secondary me-3 mt-4 add-to-cart-btn">
+            + ADD TO CART
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- product 14 -->
+    <div class="main card m-3 card-custom product-card" data-product-id="14" data-product-name="Parry "
+      data-product-price="15.50 ">
+      <button class="wishlist-btn">
+        <i class="bi bi-heart"></i>
+      </button>
+      <img src="./images/parry.avif" class="card-img-top" style="height: 400px;" alt="Parry   Tile" />
+      <div class="card-body bg-light">
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <h6 class="ms-3 mb-0">Parry </h6>
+          <h6 class="me-3 mb-0">4⭐(10)</h6>
+        </div>
+        <p class="card-text ms-3 mt-4">
+          Parry Blue 3x8 Fish Scale Glossy Ceramic Wall Tile
+        </p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <h6 class="ms-3 text-muted mt-4">$15.50 sq. ft.</h6>
+          <button type="button" class="btn btn-secondary me-3 mt-4 add-to-cart-btn">
+            + ADD TO CART
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- product 15 -->
+    <div class="main card m-3 card-custom product-card" data-product-id="15" data-product-name="rakestone"
+      data-product-price="45.50 ">
+      <button class="wishlist-btn">
+        <i class="bi bi-heart"></i>
+      </button>
+      <img src="./images/rockstone.webp" class="card-img-top" style="height: 400px;" alt="Rakestone  Tile" />
+      <div class="card-body bg-light">
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <h6 class="ms-3 mb-0">Rakestone</h6>
+          <h6 class="me-3 mb-0">5⭐(100)</h6>
+        </div>
+        <p class="card-text ms-3 mt-4">
+          Rakestone Carved Split Noir Black 12x24 Textured Honed Basalt Stone Tile
+        </p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <h6 class="ms-3 text-muted mt-4">$45.50 sq. ft.</h6>
+          <button type="button" class="btn btn-secondary me-3 mt-4 add-to-cart-btn">
+            + ADD TO CART
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h5>MY TILES</h5>
+          <p>Delivering timeless beauty and durability with our premium tiles for every space.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./wall1.html">Tiles</a></li>
+            <li><a href="./e-catalog.html">E-Catalog</a></li>
+            <li><a href="./expert.html">Support</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5>Contact Us</h5>
+          <p>Email: support@mytiles.com</p>
+          <p>Phone: +123-456-7890</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2025 MY TILES — All Rights Reserved
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div class="toast-container"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+
+  <script>
+    $(document).ready(function () {
+
+      $(".search-form").on("submit", function (e) {
+        e.preventDefault();
+        let query = $(".search-input").val().trim();
+        if (query) {
+          alert("Searching for: " + query);
+          $(".search-input").val("");
+        }
+      });
+
+
+      let wishlist = [];
+
+      $("#wishlistBtn").on("click", function () {
+        $("#wishlistDropdown").toggle();
+        $("#cartDropdown").hide();
+      });
+
+      function addToWishlist(productId, productName) {
+        if (!wishlist.some(item => item.id === productId)) {
+          wishlist.push({ id: productId, name: productName });
+          $("#wishlistCount").text(wishlist.length);
+
+          let itemsHtml = "";
+          wishlist.forEach((item) => {
+            itemsHtml += `<div class="wishlist-item">${item.name}</div>`;
+          });
+          $("#wishlistItems").html(itemsHtml);
+
+
+          $(`.product-card[data-product-id="${productId}"] .wishlist-btn`).addClass('active');
+          $(`.product-card[data-product-id="${productId}"] .wishlist-btn i`).removeClass('bi-heart').addClass('bi-heart-fill');
+
+
+          showToast(`${productName} added to wishlist`, 'success');
+
+          return true;
+        } else {
+
+          wishlist = wishlist.filter(item => item.id !== productId);
+          $("#wishlistCount").text(wishlist.length);
+
+          if (wishlist.length === 0) {
+            $("#wishlistItems").html('<p class="text-muted small">No items added yet.</p>');
+          } else {
+            let itemsHtml = "";
+            wishlist.forEach((item) => {
+              itemsHtml += `<div class="wishlist-item">${item.name}</div>`;
+            });
+            $("#wishlistItems").html(itemsHtml);
+          }
+
+
+          $(`.product-card[data-product-id="${productId}"] .wishlist-btn`).removeClass('active');
+          $(`.product-card[data-product-id="${productId}"] .wishlist-btn i`).removeClass('bi-heart-fill').addClass('bi-heart');
+
+
+          showToast(`${productName} removed from wishlist`, 'danger');
+
+          return false;
+        }
+      }
+
+
+      let cart = [];
+      $("#cartBtn").on("click", function () {
+        $("#cartDropdown").toggle();
+        $("#wishlistDropdown").hide();
+      });
+
+      function addToCart(productId, productName, productPrice) {
+
+        const existingItem = cart.find(item => item.id === productId);
+
+        if (existingItem) {
+
+          existingItem.quantity += 1;
+        } else {
+
+          cart.push({
+            id: productId,
+            name: productName,
+            price: productPrice,
+            quantity: 1
+          });
+        }
+
+        updateCartUI();
+        showToast(`${productName} added to cart`, 'success');
+      }
+
+      function updateCartUI() {
+
+        let totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        $("#cartCount").text(totalItems);
+
+
+        if (cart.length === 0) {
+          $("#cartItems").html('<p class="text-muted small">Your cart is empty.</p>');
+        } else {
+          let itemsHtml = "";
+          let totalPrice = 0;
+
+          cart.forEach((item, index) => {
+            const itemTotal = item.price * item.quantity;
+            totalPrice += itemTotal;
+
+            itemsHtml += `
+                            <div class="wishlist-item">
+                                <div>${item.name} - $${item.price}/sq.ft</div>
+                                <div class="d-flex justify-content-between align-items-center mt-1">
+                                    <div>
+                                        <button class="btn btn-sm btn-outline-secondary decrease-qty" data-index="${index}">-</button>
+                                        <span class="mx-2">${item.quantity}</span>
+                                        <button class="btn btn-sm btn-outline-secondary increase-qty" data-index="${index}">+</button>
+                                    </div>
+                                    <span class="text-danger small" style="cursor:pointer;" onclick="removeCartItem(${index})">Remove</span>
+                                </div>
+                            </div>
+                        `;
+          });
+
+          itemsHtml += `<div class="mt-2 pt-2 border-top"><strong>Total: $${totalPrice.toFixed(2)}</strong></div>`;
+          itemsHtml += `<div class="mt-2"><button class="btn btn-sm btn-success w-100">Checkout</button></div>`;
+
+          $("#cartItems").html(itemsHtml);
+        }
+      }
+
+      window.removeCartItem = function (index) {
+        const item = cart[index];
+        cart.splice(index, 1);
+        updateCartUI();
+        showToast(`${item.name} removed from cart`, 'danger');
+      };
+
+
+      $(document).on("click", function (e) {
+        if (!$(e.target).closest(".wishlist, .cart").length) {
+          $("#wishlistDropdown, #cartDropdown").hide();
+        }
+      });
+
+
+      $(document).on('click', '.decrease-qty', function () {
+        const index = $(this).data('index');
+        if (cart[index].quantity > 1) {
+          cart[index].quantity -= 1;
+          updateCartUI();
+        }
+      });
+
+      $(document).on('click', '.increase-qty', function () {
+        const index = $(this).data('index');
+        cart[index].quantity += 1;
+        updateCartUI();
+      });
+
+
+      $('.wishlist-btn').click(function (e) {
+        e.preventDefault();
+        const productCard = $(this).closest('.product-card');
+        const productId = productCard.data('product-id');
+        const productName = productCard.data('product-name');
+
+        addToWishlist(productId, productName);
+      });
+
+      $('.add-to-cart-btn').click(function (e) {
+        e.preventDefault();
+        const productCard = $(this).closest('.product-card');
+        const productId = productCard.data('product-id');
+        const productName = productCard.data('product-name');
+        const productPrice = parseFloat(productCard.data('product-price'));
+
+        addToCart(productId, productName, productPrice);
+      });
+    });
+
+
+    function showToast(message, type) {
+      const toastContainer = $('.toast-container');
+      const toastId = 'toast-' + Date.now();
+
+      const toastHtml = `
+                <div id="${toastId}" class="custom-toast toast-${type}">
+                    <div class="toast-icon">
+                        <i class="bi ${type === 'success' ? 'bi-check-circle-fill' : 'bi-x-circle-fill'}"></i>
+                    </div>
+                    <div class="toast-message">${message}</div>
+                    <button class="toast-close" onclick="$('#${toastId}').remove()">
+                        <i class="bi bi-x"></i>
+                    </button>
+                </div>
+            `;
+
+      toastContainer.append(toastHtml);
+
+
+      setTimeout(() => {
+        $(`#${toastId}`).fadeOut(300, function () {
+          $(this).remove();
+        });
+      }, 3000);
+    }
+  </script>
+</body>
+
+</html>

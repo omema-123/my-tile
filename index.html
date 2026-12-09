@@ -1,0 +1,1457 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MY Tiles</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap');
+
+    :root {
+      --brand-color: #495057;
+      /* Changed to gray */
+      --text-light: #f5f5f5;
+      --hv-color: #adb5bd;
+      /* Lighter gray for hover */
+      --brand-font: "Playfair Display", serif;
+      --nav-font: "Poppins", sans-serif;
+    }
+
+    .navbar {
+      background-color: var(--brand-color);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-brand {
+      font-family: var(--brand-font);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-light) !important;
+      letter-spacing: 1px;
+    }
+
+    .navbar-nav .nav-link {
+      font-family: var(--nav-font);
+      font-weight: 500;
+      color: var(--text-light) !important;
+      margin-right: 1rem;
+      transition: color 0.3s ease;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: var(--hv-color) !important;
+    }
+
+    .navbar-toggler {
+      border: none;
+      color: var(--text-light);
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: none;
+    }
+
+    /* Search bar */
+    .search-form {
+      position: relative;
+
+    }
+
+    .search-input {
+      border-radius: 30px 0 0 30px;
+      transition: all 0.3s ease;
+      width: 160px;
+    }
+
+    .search-input:focus {
+      width: 220px;
+      outline: none;
+    }
+
+    .search-btn {
+      border-radius: 0 30px 30px 0;
+    }
+
+    /* Wishlist */
+    .wishlist {
+      position: relative;
+    }
+
+    .wishlist .btn {
+      border-radius: 50%;
+      padding: 6px 10px;
+      position: relative;
+    }
+
+    #wishlistCount {
+      font-size: 0.7rem;
+    }
+
+    /* Wishlist dropdown */
+    .wishlist-dropdown {
+      display: none;
+      position: absolute;
+      top: 120%;
+      right: 0;
+      width: 250px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+      padding: 10px;
+    }
+
+    .wishlist-dropdown h6 {
+      font-family: var(--nav-font);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .wishlist-items {
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .wishlist-item {
+      font-size: 0.9rem;
+      padding: 4px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .wishlist-item:last-child {
+      border-bottom: none;
+    }
+
+    /* Cart dropdown */
+    .cart-dropdown {
+      display: none;
+      position: absolute;
+      top: 120%;
+      right: 0;
+      width: 250px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+      padding: 10px;
+    }
+
+    .cart-dropdown h6 {
+      font-family: var(--nav-font);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .cart-items {
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      font-size: 0.9rem;
+      padding: 4px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    /* Header Section */
+    .header-section {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .carousel-item img {
+      object-fit: cover;
+      height: 100vh;
+      filter: brightness(70%);
+    }
+
+    .carousel-caption {
+      bottom: 25%;
+    }
+
+    .carousel-caption h1 {
+      font-family: var(--brand-font);
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--text-light);
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .carousel-caption p {
+      font-family: var(--nav-font);
+      font-size: 1.2rem;
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .carousel-caption .btn {
+      padding: 10px 25px;
+      border-radius: 30px;
+      font-weight: 600;
+    }
+
+    .btn-shop {
+      background-color: var(--accent-color);
+      color: #fff;
+    }
+
+    .btn-shop:hover {
+      background-color: #fff;
+      color: var(--brand-color);
+    }
+
+    /* Responsive Styling */
+    @media (max-width: 991px) {
+      .carousel-caption h1 {
+        font-size: 2.2rem;
+      }
+
+      .carousel-caption p {
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .carousel-caption {
+        bottom: 15%;
+      }
+
+      .carousel-caption h1 {
+        font-size: 1.8rem;
+      }
+
+      .carousel-caption p {
+        font-size: 0.9rem;
+      }
+    }
+
+    #about {
+      padding: 60px 0;
+      background-color: var(--bg-color);
+    }
+
+    #about .about-content {
+      padding: 20px;
+    }
+
+    #about h2 {
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    #about p {
+      line-height: 1.8;
+      text-align: justify;
+    }
+
+    #about img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease-in-out;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #about h2 {
+      font-weight: 700;
+      color: #333;
+    }
+
+    #about p {
+      line-height: 1.7;
+      color: #555;
+      text-align: justify;
+    }
+
+    .about-image img {
+      transition: transform 0.4s ease-in-out;
+    }
+
+    .about-image img:hover {
+      transform: scale(1.05);
+    }
+
+    /* New Arrivals Section */
+    .new-arrivals {
+      padding: 80px 20px;
+      background-color: #f8f9fa;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .new-arrivals::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(73, 80, 87, 0.05) 0%, rgba(73, 80, 87, 0.1) 100%);
+      z-index: -1;
+    }
+
+    .new-arrivals h2 {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      font-family: var(--brand-font);
+      position: relative;
+      display: inline-block;
+    }
+
+    .new-arrivals h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background-color: var(--brand-color);
+    }
+
+    .new-arrivals p {
+      font-size: 1.1rem;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 30px;
+      max-width: 600px;
+    }
+
+    .new-arrivals .main-img-container {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      margin-bottom: 30px;
+    }
+
+    .new-arrivals .main-img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .new-arrivals .main-img-container:hover .main-img {
+      transform: scale(1.05);
+    }
+
+    .new-arrivals .thumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .new-arrivals .thumb-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      flex: 1 1 calc(25% - 15px);
+      min-width: 150px;
+      max-width: 280px;
+      height: 200px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .new-arrivals .thumb-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .new-arrivals .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .new-arrivals .thumb-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .new-arrivals .thumb-item::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .new-arrivals .thumb-item:hover::after {
+      opacity: 1;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 992px) {
+      .new-arrivals h2 {
+        font-size: 2.2rem;
+      }
+
+      .new-arrivals .main-img {
+        height: 350px;
+      }
+
+      .new-arrivals .thumb-item {
+        flex: 1 1 calc(33.33% - 15px);
+        height: 180px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .new-arrivals {
+        padding: 60px 15px;
+      }
+
+      .new-arrivals h2 {
+        font-size: 2rem;
+      }
+
+      .new-arrivals p {
+        font-size: 1rem;
+      }
+
+      .new-arrivals .main-img {
+        height: 300px;
+      }
+
+      .new-arrivals .thumb-item {
+        flex: 1 1 calc(50% - 15px);
+        height: 160px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .new-arrivals h2 {
+        font-size: 1.8rem;
+      }
+
+      .new-arrivals .main-img {
+        height: 250px;
+      }
+
+      .new-arrivals .thumb-item {
+        flex: 1 1 100%;
+        height: 180px;
+      }
+    }
+
+    /* Best Selling Tiles Sections */
+    .tiles-section {
+      padding: 60px 20px;
+      background-color: #f8f9fa;
+    }
+
+    .tiles-section h2 {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      font-family: var(--brand-font);
+      text-align: center;
+    }
+
+    .tiles-section p {
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.6;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 40px;
+    }
+
+    .tiles-section .product-card {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+      height: 100%;
+      position: relative;
+    }
+
+    .tiles-section .product-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .tiles-section .product-img {
+      height: 250px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .tiles-section .product-info {
+      padding: 20px;
+      background-color: white;
+    }
+
+    .tiles-section .product-title {
+      font-family: var(--brand-font);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .tiles-section .product-desc {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    .tiles-section .product-price {
+      font-weight: 600;
+      color: var(--brand-color);
+    }
+
+    /* Product Card Buttons */
+    .product-card .wishlist-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: rgba(255, 255, 255, 0.8);
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: all 0.3s ease;
+    }
+
+    .product-card .wishlist-btn:hover {
+      background-color: white;
+      transform: scale(1.1);
+    }
+
+    .product-card .wishlist-btn i {
+      font-size: 1.2rem;
+      color: #dc3545;
+    }
+
+    .product-card .wishlist-btn.active i {
+      color: #dc3545;
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1050;
+    }
+
+    .custom-toast {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      padding: 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      min-width: 300px;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .toast-icon {
+      margin-right: 12px;
+      font-size: 1.5rem;
+    }
+
+    .toast-message {
+      flex-grow: 1;
+    }
+
+    .toast-close {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #6c757d;
+    }
+
+    .toast-success .toast-icon {
+      color: #28a745;
+    }
+
+    .toast-danger .toast-icon {
+      color: #dc3545;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--brand-color);
+      color: var(--text-light);
+      font-family: var(--nav-font);
+      padding: 40px 0;
+      margin-top: 60px;
+    }
+
+    footer h5 {
+      font-family: var(--brand-font);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    footer a {
+      color: var(--text-light);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    footer a:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(0, 0, 0, 0.2);
+      margin-top: 20px;
+      padding-top: 10px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="./index.html">MY TILES</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list text-light fs-2"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="./index.html">Home</a></li>
+
+          <!-- Tiles Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="./" id="tilesDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              Tiles
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="tilesDropdown">
+              <!-- Simple dropdown items -->
+              <li><a class="dropdown-item" href="./wall1.html">Wall Tiles</a></li>
+              <li><a class="dropdown-item" href="./floor1.html">Floor Tiles</a></li>
+              <li><a class="dropdown-item" href="./special1.html">Special Tiles</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a class="nav-link" href="./e-catalog.html">E-Catalog</a></li>
+          <li class="nav-item"><a class="nav-link" href="./expert.html">Support</a></li>
+          <li class="nav-item"><a class="nav-link" href="./contact.html">Contact</a></li>
+        </ul>
+
+        <!-- Wishlist & Cart & Search -->
+        <div class="d-flex align-items-center ms-3">
+          <!-- Search -->
+          <form class="d-flex me-3 search-form">
+            <input class="form-control search-input" type="search" placeholder="Search..." aria-label="Search" />
+            <button class="btn btn-light search-btn" type="submit">
+              <i class="bi bi-search"></i>
+            </button>
+          </form>
+
+          <!-- Wishlist -->
+          <div class="wishlist position-relative me-3">
+            <button class="btn btn-light" id="wishlistBtn">
+              <i class="bi bi-heart-fill text-danger"></i>
+              <span class="badge bg-danger position-absolute top-0 start-100 translate-middle"
+                id="wishlistCount">0</span>
+            </button>
+            <!-- Wishlist Dropdown -->
+            <div class="wishlist-dropdown" id="wishlistDropdown">
+              <h6>Your Wishlist</h6>
+              <div class="wishlist-items" id="wishlistItems">
+                <p class="text-muted small">No items added yet.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cart -->
+          <div class="cart position-relative">
+            <button class="btn btn-light" id="cartBtn">
+              <i class="bi bi-cart-fill text-success"></i>
+              <span class="badge bg-success position-absolute top-0 start-100 translate-middle" id="cartCount">0</span>
+            </button>
+            <!-- Cart Dropdown -->
+            <div class="cart-dropdown" id="cartDropdown">
+              <h6>Your Cart</h6>
+              <div class="cart-items" id="cartItems">
+                <p class="text-muted small">Your cart is empty.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- Header Section -->
+  <header class="header-section">
+    <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+      <!-- Indicators -->
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+      </div>
+
+      <!-- Carousel Items -->
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="./images/cera2.jpg" class="d-block w-100" alt="Wall Tiles">
+          <div class="carousel-caption text-center">
+            <h1>Welcome</h1>
+            <p>Explore elegant furnishing products for your dream home.</p>
+            <a href="#products" class="btn btn-shop">Shop Now</a>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="./images/cera3.jpg" class="d-block w-100" alt="Kitchen">
+          <div class="carousel-caption text-center">
+            <h1>Modern & Stylish</h1>
+            <p>Transform your living space with our exclusive collections.</p>
+            <a href="#products" class="btn btn-shop">Discover More</a>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="./images/cera1.jpg" class="d-block w-100" alt="Outdoor">
+          <div class="carousel-caption text-center">
+            <h1>Luxury Comfort</h1>
+            <p>Experience premium furnishings tailored for every lifestyle.</p>
+            <a href="#products" class="btn btn-shop">Get Started</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </header>
+
+
+  <section id="about" class="py-5 bg-light">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Text Content -->
+        <div class="col-md-6 mb-4 mb-md-0 about-content">
+          <h2 class="mb-3" style="font-family: var(--brand-font);">About Us</h2>
+          <p>
+            Our journey began decades ago with a vision to blend tradition and
+            innovation. Rooted in passion and guided by integrity, we started
+            as a small establishment dedicated to delivering quality products
+            and unmatched service. Over the years, we have grown into a
+            trusted name, carrying forward the legacy of excellence passed
+            down through generations. Each milestone reflects our commitment
+            to preserving timeless craftsmanship while embracing modern
+            techniques that redefine standards. What began as a humble dream
+            has transformed into a heritage that connects people, communities,
+            and cultures. Our values remain unchanged—dedication,
+            authenticity, and respect for those we serve. Every creation tells
+            a story of perseverance, creativity, and the belief that quality
+            never goes out of style. As we move forward, our legacy continues
+            to inspire us to innovate, evolve, and build meaningful
+            relationships. We honor our past while looking to the future with
+            unwavering confidence, ensuring that our name remains synonymous
+            with trust and excellence for generations to come.
+          </p>
+        </div>
+
+        <!-- Image Content -->
+        <div class="col-md-6 about-image text-center">
+          <img src="./images/about us img.jpg" alt="About Us Image" class="img-fluid rounded shadow" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- New Arrivals Section -->
+  <section class="new-arrivals">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Content -->
+        <div class="col-lg-6 mb-5 mb-lg-0">
+          <h2>New Arrivals</h2>
+          <p>
+            Discover our latest collection of stylish living room wall tiles,
+            designed to bring elegance and durability to your home.
+            With a wide variety of patterns, textures, and finishes,
+            these tiles are perfect for creating a modern yet timeless space.
+          </p>
+          <a href="./wall1.html" class="btn btn-secondary btn-lg mt-3">Explore Collection</a>
+        </div>
+
+        <!-- Main Image -->
+        <div class="col-lg-6">
+          <div class="main-img-container">
+            <img src="./images/newariv.jpg" alt="New Arrival Main" class="main-img">
+          </div>
+        </div>
+      </div>
+
+      <!-- Thumbnails Row -->
+      <div class="row mt-5">
+        <div class="col-12">
+          <div class="thumbs">
+            <div class="thumb-item">
+              <img src="./images/thumb 1.jpg" alt="Tile Collection 1">
+            </div>
+            <div class="thumb-item">
+              <img src="./images/thumb 2.jpg" alt="Tile Collection 2">
+            </div>
+            <div class="thumb-item">
+              <img src="./images/thumb 3.jpg" alt="Tile Collection 3">
+            </div>
+            <div class="thumb-item">
+              <img src="./images/thumb 4.jpg" alt="Tile Collection 4">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Best Selling Bedroom Tiles Section -->
+  <section class="tiles-section bedroom-tiles">
+    <div class="container">
+      <h2>Best Selling Bedroom Tiles</h2>
+      <p>Transform your bedroom into a sanctuary of comfort and style with our best-selling bedroom tiles. These premium
+        tiles combine durability with elegant designs to create the perfect ambiance for relaxation and rejuvenation.
+      </p>
+
+      <div class="row g-4">
+        <!-- Product 1 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card" data-product-id="1" data-product-name="Serene Wood" data-product-price="4.75">
+            <button class="wishlist-btn">
+              <i class="bi bi-heart"></i>
+            </button>
+            <img src="./images/bedroom1.jpg" alt="Serene Wood" class="product-img">
+            <div class="product-info">
+              <h3 class="product-title">Serene Wood</h3>
+              <p class="product-desc">Natural wood-effect tiles that bring warmth to your bedroom space.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">$4.75/sq.ft</span>
+                <button class="btn btn-sm btn-outline-secondary add-to-cart-btn">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card" data-product-id="2" data-product-name="Midnight Marble" data-product-price="8.95">
+            <button class="wishlist-btn">
+              <i class="bi bi-heart"></i>
+            </button>
+            <img src="./images/bedroom2.jpg" alt="Midnight Marble" class="product-img">
+            <div class="product-info">
+              <h3 class="product-title">Midnight Marble</h3>
+              <p class="product-desc">Elegant marble tiles with deep tones that create a luxurious bedroom atmosphere.
+              </p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">$8.95/sq.ft</span>
+                <button class="btn btn-sm btn-outline-secondary add-to-cart-btn">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card" data-product-id="3" data-product-name="Coastal Stone" data-product-price="6.25">
+            <button class="wishlist-btn">
+              <i class="bi bi-heart"></i>
+            </button>
+            <img src="./images/bedroom3.jpg" alt="Coastal Stone" class="product-img">
+            <div class="product-info">
+              <h3 class="product-title">Coastal Stone</h3>
+              <p class="product-desc">Natural stone tiles that evoke a peaceful, beach-inspired bedroom retreat.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">$6.25/sq.ft</span>
+                <button class="btn btn-sm btn-outline-secondary add-to-cart-btn">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card" data-product-id="4" data-product-name="Urban Concrete" data-product-price="5.50">
+            <button class="wishlist-btn">
+              <i class="bi bi-heart"></i>
+            </button>
+            <img src="./images/bedroom4.jpg" alt="Urban Concrete" class="product-img">
+            <div class="product-info">
+              <h3 class="product-title">Urban Concrete</h3>
+              <p class="product-desc">Modern concrete-effect tiles perfect for contemporary bedroom designs.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">$5.50/sq.ft</span>
+                <button class="btn btn-sm btn-outline-secondary add-to-cart-btn">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Best Selling Bathroom Tiles Section -->
+  <section class="tiles-section bathroom-tiles">
+    <div class="container">
+      <h2>Best Selling Bathroom Tiles</h2>
+      <p>Elevate your bathroom experience with our best-selling bathroom tiles. Designed to withstand moisture and daily
+        use while adding style and sophistication to your personal oasis.</p>
+
+      <div class="row g-4">
+        <!-- Product 1 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card" data-product-id="5" data-product-name="Aqua Blue" data-product-price="7.25">
+            <button class="wishlist-btn">
+              <i class="bi bi-heart"></i>
+            </button>
+            <img src="./images/bathroom1.jpg" alt="Aqua Blue" class="product-img">
+            <div class="product-info">
+              <h3 class="product-title">Aqua Blue</h3>
+              <p class="product-desc">Vibrant blue tiles that bring a refreshing, ocean-inspired feel to your bathroom.
+              </p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">$7.25/sq.ft</span>
+                <button class="btn btn-sm btn-outline-secondary add-to-cart-btn">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card" data-product-id="6" data-product-name="Classic White" data-product-price="5.95">
+            <button class="wishlist-btn">
+              <i class="bi bi-heart"></i>
+            </button>
+            <img src="./images/bathroom2.jpg" alt="Classic White" class="product-img">
+            <div class="product-info">
+              <h3 class="product-title">Classic White</h3>
+              <p class="product-desc">Timeless white subway tiles that create a clean, bright, and spacious bathroom.
+              </p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">$5.95/sq.ft</span>
+                <button class="btn btn-sm btn-outline-secondary add-to-cart-btn">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card" data-product-id="7" data-product-name="Stone Grey" data-product-price="6.75">
+            <button class="wishlist-btn">
+              <i class="bi bi-heart"></i>
+            </button>
+            <img src="./images/bathroom3.jpg" alt="Stone Grey" class="product-img">
+            <div class="product-info">
+              <h3 class="product-title">Stone Grey</h3>
+              <p class="product-desc">Sophisticated grey tiles with natural stone texture for a modern bathroom look.
+              </p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">$6.75/sq.ft</span>
+                <button class="btn btn-sm btn-outline-secondary add-to-cart-btn">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card" data-product-id="8" data-product-name="Mosaic Pearl" data-product-price="9.50">
+            <button class="wishlist-btn">
+              <i class="bi bi-heart"></i>
+            </button>
+            <img src="./images/bathroom4.jpg" alt="Mosaic Pearl" class="product-img">
+            <div class="product-info">
+              <h3 class="product-title">Mosaic Pearl</h3>
+              <p class="product-desc">Elegant pearl mosaic tiles that add luxury and dimension to bathroom walls.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">$9.50/sq.ft</span>
+                <button class="btn btn-sm btn-outline-secondary add-to-cart-btn">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Best Selling Kitchen Tiles Section -->
+  <section class="tiles-section kitchen-tiles">
+    <div class="container">
+      <h2>Best Selling Kitchen Tiles</h2>
+      <p>Create the heart of your home with our best-selling kitchen tiles. These durable and stylish tiles are designed
+        to handle the demands of a busy kitchen while enhancing your culinary space.</p>
+
+      <div class="row g-4">
+        <!-- Product 1 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card" data-product-id="9" data-product-name="Rustic Terracotta" data-product-price="8.25">
+            <button class="wishlist-btn">
+              <i class="bi bi-heart"></i>
+            </button>
+            <img src="./images/kitchen1.jpg" alt="Rustic Terracotta" class="product-img">
+            <div class="product-info">
+              <h3 class="product-title">Rustic Terracotta</h3>
+              <p class="product-desc">Warm terracotta tiles that bring Mediterranean charm to your kitchen space.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">$8.25/sq.ft</span>
+                <button class="btn btn-sm btn-outline-secondary add-to-cart-btn">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card" data-product-id="10" data-product-name="Slate Black" data-product-price="7.95">
+            <button class="wishlist-btn">
+              <i class="bi bi-heart"></i>
+            </button>
+            <img src="./images/kitchen2.jpg" alt="Slate Black" class="product-img">
+            <div class="product-info">
+              <h3 class="product-title">Slate Black</h3>
+              <p class="product-desc">Sleek black slate tiles that add drama and sophistication to modern kitchens.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">$7.95/sq.ft</span>
+                <button class="btn btn-sm btn-outline-secondary add-to-cart-btn">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card" data-product-id="11" data-product-name="Cement Look" data-product-price="6.50">
+            <button class="wishlist-btn">
+              <i class="bi bi-heart"></i>
+            </button>
+            <img src="./images/kitchen3.jpg" alt="Cement Look" class="product-img">
+            <div class="product-info">
+              <h3 class="product-title">Cement Look</h3>
+              <p class="product-desc">Industrial-inspired cement tiles that create a trendy, urban kitchen aesthetic.
+              </p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">$6.50/sq.ft</span>
+                <button class="btn btn-sm btn-outline-secondary add-to-cart-btn">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card" data-product-id="12" data-product-name="Mediterranean Blue"
+            data-product-price="8.75">
+            <button class="wishlist-btn">
+              <i class="bi bi-heart"></i>
+            </button>
+            <img src="./images/kitchen4.jpg" alt="Mediterranean Blue" class="product-img">
+            <div class="product-info">
+              <h3 class="product-title">Mediterranean Blue</h3>
+              <p class="product-desc">Vibrant blue patterned tiles that bring coastal charm to your kitchen backsplash.
+              </p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">$8.75/sq.ft</span>
+                <button class="btn btn-sm btn-outline-secondary add-to-cart-btn">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h5>MY TILES</h5>
+          <p>Delivering timeless beauty and durability with our premium tiles for every space.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./wall1.html">Tiles</a></li>
+            <li><a href="./e-catalog.html">E-Catalog</a></li>
+            <li><a href="./expert.html">Support</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5>Contact Us</h5>
+          <p>Email: support@mytiles.com</p>
+          <p>Phone: +123-456-7890</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2025 MY Tiles — All Rights Reserved
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div class="toast-container"></div>
+
+  <!-- Bootstrap & jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    $(document).ready(function () {
+
+
+      // Search form submit
+      $(".search-form").on("submit", function (e) {
+        e.preventDefault();
+        let query = $(".search-input").val().trim();
+        if (query) {
+          alert("Searching for: " + query);
+          $(".search-input").val("");
+        }
+      });
+
+      // Wishlist Data
+      let wishlist = [];
+
+      $("#wishlistBtn").on("click", function () {
+        $("#wishlistDropdown").toggle();
+        $("#cartDropdown").hide();
+      });
+
+      function addToWishlist(productId, productName) {
+        if (!wishlist.some(item => item.id === productId)) {
+          wishlist.push({ id: productId, name: productName });
+          $("#wishlistCount").text(wishlist.length);
+
+          let itemsHtml = "";
+          wishlist.forEach((item) => {
+            itemsHtml += `<div class="wishlist-item">${item.name}</div>`;
+          });
+          $("#wishlistItems").html(itemsHtml);
+
+          // Update heart button state
+          $(`.product-card[data-product-id="${productId}"] .wishlist-btn`).addClass('active');
+          $(`.product-card[data-product-id="${productId}"] .wishlist-btn i`).removeClass('bi-heart').addClass('bi-heart-fill');
+
+          // Show notification
+          showToast(`${productName} added to wishlist`, 'success');
+
+          return true;
+        } else {
+          // Remove from wishlist
+          wishlist = wishlist.filter(item => item.id !== productId);
+          $("#wishlistCount").text(wishlist.length);
+
+          if (wishlist.length === 0) {
+            $("#wishlistItems").html('<p class="text-muted small">No items added yet.</p>');
+          } else {
+            let itemsHtml = "";
+            wishlist.forEach((item) => {
+              itemsHtml += `<div class="wishlist-item">${item.name}</div>`;
+            });
+            $("#wishlistItems").html(itemsHtml);
+          }
+
+          // Update heart button state
+          $(`.product-card[data-product-id="${productId}"] .wishlist-btn`).removeClass('active');
+          $(`.product-card[data-product-id="${productId}"] .wishlist-btn i`).removeClass('bi-heart-fill').addClass('bi-heart');
+
+          // Show notification
+          showToast(`${productName} removed from wishlist`, 'danger');
+
+          return false;
+        }
+      }
+
+      // Cart Data
+      let cart = [];
+      $("#cartBtn").on("click", function () {
+        $("#cartDropdown").toggle();
+        $("#wishlistDropdown").hide();
+      });
+
+      function addToCart(productId, productName, productPrice) {
+        // Check if product already in cart
+        const existingItem = cart.find(item => item.id === productId);
+
+        if (existingItem) {
+          // Increase quantity
+          existingItem.quantity += 1;
+        } else {
+          // Add new item
+          cart.push({
+            id: productId,
+            name: productName,
+            price: productPrice,
+            quantity: 1
+          });
+        }
+
+        updateCartUI();
+        showToast(`${productName} added to cart`, 'success');
+      }
+
+      function updateCartUI() {
+        // Update cart count
+        let totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        $("#cartCount").text(totalItems);
+
+        // Update cart dropdown
+        if (cart.length === 0) {
+          $("#cartItems").html('<p class="text-muted small">Your cart is empty.</p>');
+        } else {
+          let itemsHtml = "";
+          let totalPrice = 0;
+
+          cart.forEach((item, index) => {
+            const itemTotal = item.price * item.quantity;
+            totalPrice += itemTotal;
+
+            itemsHtml += `
+            <div class="cart-item">
+              <div>${item.name} - $${item.price}/sq.ft</div>
+              <div class="d-flex justify-content-between align-items-center mt-1">
+                <div>
+                  <button class="btn btn-sm btn-outline-secondary decrease-qty" data-index="${index}">-</button>
+                  <span class="mx-2">${item.quantity}</span>
+                  <button class="btn btn-sm btn-outline-secondary increase-qty" data-index="${index}">+</button>
+                </div>
+                <span class="text-danger small" style="cursor:pointer;" onclick="removeCartItem(${index})">Remove</span>
+              </div>
+            </div>
+          `;
+          });
+
+          itemsHtml += `<div class="mt-2 pt-2 border-top"><strong>Total: $${totalPrice.toFixed(2)}</strong></div>`;
+          itemsHtml += `<div class="mt-2"><button class="btn btn-sm btn-success w-100">Checkout</button></div>`;
+
+          $("#cartItems").html(itemsHtml);
+        }
+      }
+
+      window.removeCartItem = function (index) {
+        const item = cart[index];
+        cart.splice(index, 1);
+        updateCartUI();
+        showToast(`${item.name} removed from cart`, 'danger');
+      };
+
+      // Close dropdowns when clicking outside
+      $(document).on("click", function (e) {
+        if (!$(e.target).closest(".wishlist, .cart").length) {
+          $("#wishlistDropdown, #cartDropdown").hide();
+        }
+      });
+
+      // Handle quantity changes in cart
+      $(document).on('click', '.decrease-qty', function () {
+        const index = $(this).data('index');
+        if (cart[index].quantity > 1) {
+          cart[index].quantity -= 1;
+          updateCartUI();
+        }
+      });
+
+      $(document).on('click', '.increase-qty', function () {
+        const index = $(this).data('index');
+        cart[index].quantity += 1;
+        updateCartUI();
+      });
+
+      // Add to cart functionality for all tiles
+      $('.wishlist-btn').click(function (e) {
+        e.preventDefault();
+        const productCard = $(this).closest('.product-card');
+        const productId = productCard.data('product-id');
+        const productName = productCard.data('product-name');
+
+        addToWishlist(productId, productName);
+      });
+
+      $('.add-to-cart-btn').click(function (e) {
+        e.preventDefault();
+        const productCard = $(this).closest('.product-card');
+        const productId = productCard.data('product-id');
+        const productName = productCard.data('product-name');
+        const productPrice = parseFloat(productCard.data('product-price'));
+
+        addToCart(productId, productName, productPrice);
+      });
+    });
+
+    $(document).ready(function () {
+      // Auto-slide every 4s
+      $('#heroCarousel').carousel({
+        interval: 4000,
+        ride: 'carousel'
+      });
+    });
+
+    // jQuery: Replace main image when thumbnail is clicked
+    $(document).ready(function () {
+      $(".thumbs img").click(function () {
+        var newSrc = $(this).attr("src");
+        $(".main-img").attr("src", newSrc);
+      });
+    });
+
+    // Toast notification function
+    function showToast(message, type) {
+      const toastContainer = $('.toast-container');
+      const toastId = 'toast-' + Date.now();
+
+      const toastHtml = `
+      <div id="${toastId}" class="custom-toast toast-${type}">
+        <div class="toast-icon">
+          <i class="bi ${type === 'success' ? 'bi-check-circle-fill' : 'bi-x-circle-fill'}"></i>
+        </div>
+        <div class="toast-message">${message}</div>
+        <button class="toast-close" onclick="$('#${toastId}').remove()">
+          <i class="bi bi-x"></i>
+        </button>
+      </div>
+    `;
+
+      toastContainer.append(toastHtml);
+
+      // Auto remove after 3 seconds
+      setTimeout(() => {
+        $(`#${toastId}`).fadeOut(300, function () {
+          $(this).remove();
+        });
+      }, 3000);
+    }
+
+    // Enhanced image gallery functionality
+    $(document).ready(function () {
+      // Set up main image container
+      const mainImgContainer = $('.main-img-container');
+      const mainImg = $('.main-img');
+
+      // Add lightbox functionality to main image
+      mainImgContainer.css('cursor', 'pointer').click(function () {
+        const imgSrc = mainImg.attr('src');
+        const lightbox = `
+      <div class="lightbox" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2000; display: flex; align-items: center; justify-content: center;">
+        <img src="${imgSrc}" style="max-width: 90%; max-height: 90%; object-fit: contain;">
+        <span class="close-lightbox" style="position: absolute; top: 20px; right: 40px; color: white; font-size: 40px; cursor: pointer;">&times;</span>
+      </div>
+    `;
+        $('body').append(lightbox);
+
+        $('.close-lightbox, .lightbox').click(function () {
+          $('.lightbox').remove();
+        });
+      });
+
+      // Thumbnail click functionality
+      $(".thumb-item").click(function () {
+        const newSrc = $(this).find('img').attr("src");
+
+        // Add fade effect during image change
+        mainImgContainer.fadeOut(300, function () {
+          mainImg.attr("src", newSrc);
+          mainImgContainer.fadeIn(300);
+        });
+
+        // Add active state to clicked thumbnail
+        $(".thumb-item").removeClass('active');
+        $(this).addClass('active');
+      });
+
+      // Add CSS for active thumbnail
+      const style = document.createElement('style');
+      style.innerHTML = `
+    .thumb-item.active {
+      border: 3px solid var(--brand-color);
+      transform: translateY(-5px);
+    }
+  `;
+      document.head.appendChild(style);
+
+      // Auto-rotate through images every 5 seconds
+      let currentIndex = 0;
+      const thumbItems = $(".thumb-item");
+
+      setInterval(function () {
+        currentIndex = (currentIndex + 1) % thumbItems.length;
+        thumbItems.eq(currentIndex).click();
+      }, 5000);
+    });
+  </script>
+</body>
+
+</html>

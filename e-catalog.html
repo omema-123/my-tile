@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tile Categories with Modal</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+  <style>
+    /* Global Styles */
+    @import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap');
+
+    :root {
+      --brand-color: #495057;
+      --text-light: #f5f5f5;
+      --hv-color: #adb5bd;
+      --brand-font: "Playfair Display", serif;
+      --nav-font: "Poppins", sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Navbar Styles */
+    .navbar {
+      background-color: var(--brand-color);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-brand {
+      font-family: var(--brand-font);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-light);
+      letter-spacing: 1px;
+    }
+
+    .navbar-nav .nav-link {
+      font-family: var(--nav-font);
+      font-weight: 500;
+      color: var(--text-light);
+      margin-right: 1rem;
+      transition: color 0.3s ease;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: var(--hv-color);
+    }
+
+    .navbar-toggler {
+      border: none;
+      color: var(--text-light);
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: none;
+    }
+
+    /* Search bar */
+    .search-form {
+      position: relative;
+      background-color: none;
+    }
+
+    .search-input {
+      border-radius: 30px 0 0 30px;
+      transition: all 0.3s ease;
+      width: 160px;
+    }
+
+    .search-input:focus {
+      width: 220px;
+      outline: none;
+    }
+
+    .search-btn {
+      border-radius: 0 30px 30px 0;
+      background: none;
+    }
+
+    /* Wishlist */
+    .wishlist {
+      position: relative;
+    }
+
+    .wishlist .btn {
+      border-radius: 50%;
+      padding: 6px 10px;
+      position: relative;
+      border: none;
+
+    }
+
+    #wishlistCount {
+      font-size: 0.7rem;
+    }
+
+    /* Wishlist dropdown */
+    .wishlist-dropdown {
+      display: none;
+      position: absolute;
+      top: 120%;
+      right: 0;
+      width: 250px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+      padding: 10px;
+    }
+
+    .wishlist-dropdown h6 {
+      font-family: var(--nav-font);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .wishlist-items {
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .wishlist-item {
+      font-size: 0.9rem;
+      padding: 4px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .wishlist-item:last-child {
+      border-bottom: none;
+    }
+
+
+    body {
+
+      color: #333;
+    }
+
+    header {
+      background-color: #ffffff;
+      text-align: center;
+      padding: 50px 20px;
+      border-bottom: 1px solid #e0e0e0;
+      margin-bottom: 40px;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: #2c3e50;
+    }
+
+    header p {
+      max-width: 800px;
+      margin: 10px auto 0;
+      color: #555;
+      font-size: 1.1rem;
+    }
+
+    /* Cards Container */
+    .cards-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      width: 100%;
+      max-width: 350px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-img {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card-content h2 {
+      font-size: 1.6rem;
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+
+    .card-content p {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-block;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+
+      transform: scale(1.05);
+      color: black;
+    }
+
+    /* Modal Styles */
+    .modal-dialog {
+      max-width: 900px;
+      width: 95%;
+      max-height: 90vh;
+      margin: auto;
+      display: flex;
+      align-items: center;
+    }
+
+    .modal-content {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      border-bottom: none;
+      padding: 0.5rem 1rem;
+      justify-content: flex-end;
+    }
+
+    .modal-body {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 1rem;
+      gap: 1rem;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #modalImage {
+      width: 100%;
+      max-width: 500px;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 8px;
+      margin-bottom: 40px;
+    }
+
+    .modal-body>div:last-child {
+      flex: 1 1 100%;
+      text-align: center;
+    }
+
+    #modalTitle {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #222;
+    }
+
+    #modalDescription {
+      font-size: 1rem;
+      color: #474747;
+      text-align: left;
+      white-space: pre-line;
+    }
+
+    #viewBtn,
+    #downloadBtn {
+      min-width: 120px;
+      margin: 0 8px;
+    }
+
+    @media (min-width: 768px) {
+      .modal-body {
+        flex-wrap: nowrap;
+        flex-direction: row;
+        align-items: center;
+      }
+
+      #modalImage {
+        max-width: 45%;
+        margin-right: 1rem;
+      }
+
+      .modal-body>div:last-child {
+        flex: 1;
+        text-align: left;
+      }
+
+      .modal-header {
+        margin-top: 2rem;
+        margin-right: 2rem;
+      }
+    }
+
+    /* Footer Styles */
+    footer {
+      background-color: var(--brand-color);
+      color: var(--text-light);
+      font-family: var(--nav-font);
+      padding: 40px 0;
+      margin-top: 60px;
+    }
+
+    footer h5 {
+      font-family: var(--brand-font);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    footer a {
+      color: var(--text-light);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    footer a:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(0, 0, 0, 0.2);
+      margin-top: 20px;
+      padding-top: 10px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="./index.html">MY TILES</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list text-light fs-2"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="./index.html">Home</a></li>
+
+          <!-- Tiles Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="./" id="tilesDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              Tiles
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="tilesDropdown">
+              <!-- Simple dropdown items -->
+              <li><a class="dropdown-item" href="./wall1.html">Wall
+                  Tiles</a></li>
+              <li><a class="dropdown-item" href="./floor1.html">Floor
+                  Tiles</a></li>
+              <li><a class="dropdown-item" href="./special1.html">Special
+                  Tiles</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a class="nav-link" href="./e-catalog.html">E-Catalog</a></li>
+          <li class="nav-item"><a class="nav-link" href="./expert.html">Support</a></li>
+          <li class="nav-item"><a class="nav-link" href="./contact.html">Contact</a></li>
+        </ul>
+
+        <!-- Wishlist & Cart & Search -->
+        <div class="d-flex align-items-center ms-3">
+          <!-- Search -->
+          <form class="d-flex me-3 search-form">
+            <input class="form-control search-input" type="search" placeholder="Search..." aria-label="Search" />
+            <button class="btn btn-light search-btn" type="submit">
+              <i class="bi bi-search"></i>
+            </button>
+          </form>
+
+          <!-- Wishlist -->
+          <div class="wishlist position-relative me-3">
+            <button class="btn btn-light" id="wishlistBtn">
+              <i class="bi bi-heart-fill text-danger"></i>
+              <span class="badge bg-danger position-absolute top-0 start-100 translate-middle"
+                id="wishlistCount">0</span>
+            </button>
+            <!-- Wishlist Dropdown -->
+            <div class="wishlist-dropdown" id="wishlistDropdown">
+              <h6>Your Wishlist</h6>
+              <div class="wishlist-items" id="wishlistItems">
+                <p class="text-muted small">No items added
+                  yet.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cart -->
+          <div class="cart position-relative">
+            <button class="btn btn-light" id="cartBtn">
+              <i class="bi bi-cart-fill text-success"></i>
+              <span class="badge bg-success position-absolute top-0 start-100 translate-middle" id="cartCount">0</span>
+            </button>
+            <!-- Cart Dropdown -->
+            <div class="wishlist-dropdown" id="cartDropdown">
+              <h6>Your Cart</h6>
+              <div class="wishlist-items" id="cartItems">
+                <p class="text-muted small">Your cart is
+                  empty.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- Header -->
+  <header>
+    <h1>E-catalog of Tile Categories</h1>
+    <p>Explore our range of beautifully designed premium tiles for every
+      space.</p>
+  </header>
+
+  <!-- Cards -->
+  <section class="cards-container">
+
+    <!-- Glazed Tiles Card -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('./images/images/g.png');"></div>
+      <div class="card-content">
+        <h2>Glazed Tiles</h2>
+        <p>Premium glazed ceramic tiles with glossy finish, perfect for
+          contemporary spaces.</p>
+        <button class="btn open-modal-btn" data-image="./images/images/g.png" data-title="Glazed Tiles"
+          data-description="Premium glazed ceramic tiles with glossy finish, perfect for contemporary spaces."
+          data-view="glazed.html" data-download="./downloads/glazed-catalog.pdf">
+          View Collection
+        </button>
+      </div>
+    </div>
+
+    <!-- Ceramic Tiles Card -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('./images/images/c.png');"></div>
+      <div class="card-content">
+        <h2>Ceramic Tiles</h2>
+        <p>Ceramic tiles are of high-quality tiles with durable matte finish
+          for versatile applications.</p>
+        <button class="btn open-modal-btn" data-image="./images/images/c.png" data-title="Ceramic Tiles"
+          data-description="High-quality ceramic tiles with durable matte finish for versatile applications."
+          data-view="ceramic.html" data-download="./downloads/ceramic-catalog.pdf">
+          View Collection
+        </button>
+      </div>
+    </div>
+
+    <!-- Polished Tiles Card -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('./images/images/p.png');"></div>
+      <div class="card-content">
+        <h2>Polished Tiles</h2>
+        <p>Polished Tiles are luxurious polished stone tiles with reflective
+          surfaces for elegant interiors.</p>
+        <button class="btn open-modal-btn" data-image="./images/images/p.png" data-title="Polished Tiles"
+          data-description="Luxurious polished stone tiles with reflective surfaces for elegant interiors."
+          data-view="polished.html" data-download="./downloads/polished.html.pdf">
+          View Collection
+        </button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Modal -->
+  <div class="modal fade" id="customModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img src id="modalImage" alt="Preview" />
+          <div>
+            <h4 id="modalTitle">Title</h4>
+            <p id="modalDescription">Description</p>
+            <div class="mt-3">
+              <a href="#" target="_blank" id="viewBtn"
+                class="btn border-secondary border-4 me-2 fs-5 fw-semibold text-light">VIEW</a>
+              <a href="#" id="downloadBtn" download
+                class="btn border-secondary border-4 fs-5 fw-semibold text-light">DOWNLOAD</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h5>MY TILES</h5>
+          <p>Delivering timeless beauty and durability with our premium tiles for every space.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./wall1.html">Tiles</a></li>
+            <li><a href="./e-catalog.html">E-Catalog</a></li>
+            <li><a href="./expert.html">Support</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5>Contact Us</h5>
+          <p>Email: support@mytiles.com</p>
+          <p>Phone: +123-456-7890</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2025 MY TILES — All Rights Reserved
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Modal Script -->
+  <script>
+    const modal = new bootstrap.Modal(document.getElementById('customModal'));
+    const modalImage = document.getElementById('modalImage');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDescription = document.getElementById('modalDescription');
+    const viewBtn = document.getElementById('viewBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    document.querySelectorAll('.open-modal-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-image');
+        const title = btn.getAttribute('data-title');
+        const description = btn.getAttribute('data-description');
+        const viewLink = btn.getAttribute('data-view');
+        const downloadLink = btn.getAttribute('data-download');
+
+        modalImage.src = src;
+        modalImage.alt = title;
+        modalTitle.textContent = title;
+        modalDescription.textContent = description;
+        viewBtn.href = viewLink || '#';
+        downloadBtn.href = downloadLink || '#';
+
+        modal.show();
+      });
+    });
+  </script>
+
+</body>
+
+</html>
